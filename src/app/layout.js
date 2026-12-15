@@ -20,6 +20,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "sonner";
 import Providers from "./providers";
+import FeedbackPrompt from "@/components/FeedbackPrompt";
 
 /**
  * Configuration de la police Geist Sans
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
             </main>
             {/* Footer collé en bas grâce au flex */}
             <Footer />
+            <FeedbackPrompt />
           </div>
         </Providers>
       </body>
