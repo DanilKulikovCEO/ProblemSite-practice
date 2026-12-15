@@ -211,7 +211,6 @@ export default function EventPage({ params }) {
                                     </div>
                                     <div>
                                         <p className="font-medium text-gray-900">{event.location}</p>
-                                        <p className="text-gray-500 text-sm mt-1">{"Посмотреть на карте"}</p>
                                     </div>
                                 </div>
                             </CardContent>
@@ -251,7 +250,7 @@ export default function EventPage({ params }) {
                                             <Button onClick={handleUnregisterClick} className="w-full">{"\n                                                Отписаться от мероприятия\n                                            "}</Button>
                                         ) : (
                                             !isFull && (
-                                                <Button onClick={handleRegisterClick} className="w-full relative z-10 -mt-7 sm:mt-0">{"\n                                                    Зарегистрироваться на мероприятие\n                                                "}</Button>
+                                                <Button onClick={handleRegisterClick} className="w-full relative z-10 -mt-7 sm:mt-0">{"\n                                                    Зарегистрироваться\n                                                "}</Button>
                                             )
                                         )
                                     ) : (

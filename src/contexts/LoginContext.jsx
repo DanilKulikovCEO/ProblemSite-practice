@@ -179,6 +179,7 @@ export const LoginProvider = ({ children }) => {
             isLoading,   // true while checking stored session on mount
             login,       // Function to log in
             logout,      // Function to log out
+            setUser,
         }}>
             {children}
         </LoginContext.Provider>

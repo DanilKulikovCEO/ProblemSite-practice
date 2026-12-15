@@ -23,7 +23,7 @@ import { cookies } from 'next/headers';
  * Using a constant prevents typos when reading and writing the cookie.
  * @constant {string}
  */
-export const SESSION_COOKIE_NAME = 'eventflow_session';
+export const SESSION_COOKIE_NAME = 'eventhub_student_session';
 
 /**
  * The secret key used to sign and verify JWT tokens.

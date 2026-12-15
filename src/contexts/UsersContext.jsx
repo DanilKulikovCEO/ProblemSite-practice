@@ -17,7 +17,7 @@ export const UsersContext = createContext();
  * @returns {JSX.Element} Provider avec les utilisateurs
  */
 export const UsersProvider = ({ children }) => {
-    const { user, isLoading: isSessionLoading } = useContext(LoginContext);
+    const { user, setUser, isLoading: isSessionLoading } = useContext(LoginContext);
     // Liste des utilisateurs
     const [users, setUsers] = useState([]);
     // État de chargement
@@ -43,6 +43,13 @@ export const UsersProvider = ({ children }) => {
                 setIsLoading(true);
                 setError(null);
                 const response = await fetch('/api/users', { signal: controller.signal });
+                if (response.status === 401) {
+                    if (!controller.signal.aborted) {
+                        setUsers([]);
+                        setUser(null);
+                    }
+                    return;
+                }
                 if (!response.ok) throw new Error('Ошибка загрузки пользователей');
                 const data = await response.json();
                 if (!controller.signal.aborted) setUsers(data);
@@ -57,7 +64,7 @@ export const UsersProvider = ({ children }) => {
         }
         Promise.resolve().then(() => { if (!controller.signal.aborted) loadUsers(); });
         return () => controller.abort();
-    }, [user, isSessionLoading]);
+    }, [user, setUser, isSessionLoading]);
 
     /**
      * Récupère un utilisateur par son ID (O(1) avec index)
