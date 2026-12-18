@@ -104,6 +104,7 @@ export default function ContactPage() {
             return;
         }
 
+        const consent = event.currentTarget.elements.namedItem('consent');
         setIsSubmitting(true);
 
         try {
@@ -111,7 +112,7 @@ export default function ContactPage() {
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, subject, message }),
+                body: JSON.stringify({ name, email, subject, message, consent: consent.checked }),
             });
 
             if (!response.ok) {
@@ -122,6 +123,7 @@ export default function ContactPage() {
             toast.success("Сообщение отправлено!", {
                 description: "Мы ответим вам как можно скорее."
             });
+            consent.checked = false;
             setSubject('');
             setMessage('');
 
@@ -222,6 +224,9 @@ export default function ContactPage() {
                                 </div>
 
                                 {/* Bouton Submit */}
+                                <label className="block text-sm">
+                                    <input type="checkbox" name="consent" required /> Согласен на обработку персональных данных: сохранение имени, почты и сообщения в локальной базе для обратной связи. Используйте вымышленные данные.
+                                </label>
                                 <Button type="submit" disabled={isSubmitting} className="w-full">
                                     {isSubmitting ? (
                                         <>
@@ -302,7 +307,6 @@ export default function ContactPage() {
                     {/* Lien Mentions légales */}
                     <Card className="bg-gray-50 border-0">
                         <CardContent className="p-6">
-                            <p className="text-gray-600 text-sm mb-3">{"\n                                Отправляя эту форму, вы соглашаетесь с тем, что ваши данные будут обработаны\n                                в соответствии с нашей политикой конфиденциальности.\n                            "}</p>
                             <Link href="/mentions-legales" className="text-indigo-600 text-sm hover:underline">{"\n                                См. юридические уведомления →\n                            "}</Link>
                         </CardContent>
                     </Card>

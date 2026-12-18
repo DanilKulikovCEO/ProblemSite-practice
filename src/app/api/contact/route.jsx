@@ -46,6 +46,9 @@ export async function POST(request) {
     try {
         // Extraction des données du body
         const body = await request.json();
+        if (body?.consent !== true) {
+            return NextResponse.json({ message: 'Необходимо согласие на обработку персональных данных' }, { status: 400 });
+        }
         const { name, email, subject, message } = body;
 
         // ==================== VALIDATION ====================
